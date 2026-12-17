@@ -14,23 +14,27 @@ export const ui = {
   skip: "Skip to content",
   backToTop: "Raghad Alshihry, back to top",
   sectionsLabel: "Sections",
-  nav: { work: "Work", experience: "Experience", recognition: "Recognition", contact: "Contact" },
-  resume: "Résumé",
+  nav: { work: "Selected work", projects: "Projects", experience: "Experience", recognition: "Recognition", contact: "Contact" },
+  resume: "Resume",
   heroTitle: "I sit between the business and the build.",
   emailMe: "Email me",
-  viewResume: "View résumé",
+  viewResume: "View resume",
   process: {
     title: "How I work",
     intro: "From a business need to software that holds up, with numbers from my time at WAJJAD.",
   },
   work: {
     title: "Selected work",
-    intro: "Apps and a hardware prototype I took from an idea to something that works.",
+    intro: "The project I'm proudest of so far.",
     when: "When",
     context: "Context",
     builtWith: "Built with",
     logoAlt: (name) => `${name} logo`,
     videoLabel: (name) => `${name} prototype test video`,
+  },
+  projects: {
+    title: "Projects",
+    intro: "Apps I took from requirements to a working release.",
   },
   experience: { title: "Experience" },
   recognition: { title: "Recognition" },
@@ -148,8 +152,19 @@ export const projects = [
     tint: "#e2eef0",
     image: null,
     video: { src: "/projects/nabra-test.mp4", poster: "/projects/nabra-poster.jpg" },
+    acronym: {
+      label: "What the name means",
+      items: [
+        { letter: "N", term: "Neurological monitoring" },
+        { letter: "A", term: "Anticipation" },
+        { letter: "B", term: "Biosignals" },
+        { letter: "R", term: "Rapid response" },
+        { letter: "A", term: "Alert" },
+      ],
+    },
+    featured: true,
     story:
-      "Devices that detect seizures already exist, but none protects the head at the moment a convulsive seizure starts. NABRA is a collar for people with drug-resistant epilepsy, the group most at risk of injury. When it detects a seizure it deploys a head and neck airbag and alerts a caregiver. The name stands for Neurological monitoring, Anticipation, Biosignals, Rapid response and Alert. The video shows our Arduino prototype under test.",
+      "Devices that detect seizures already exist, but none protects the head at the moment a convulsive seizure starts. NABRA is a collar for people with drug-resistant epilepsy, the group most at risk of injury. When it detects a seizure it deploys a head and neck airbag and alerts a caregiver. The video shows our Arduino prototype under test.",
     points: [
       "Detection uses rule-based thresholds (a heart-rate surge plus convulsive motion), not AI",
       "Past the threshold, a servo deploys the airbag while an LED and buzzer raise the alarm",
@@ -185,7 +200,7 @@ export const projects = [
     links: [
       { label: "Source on GitHub", url: "https://github.com/R9hd/Fibrocare" },
       {
-        label: "Android release",
+        label: "Try the demo",
         url: "https://github.com/R9hd/Fibrocare/releases/tag/v1.0.0",
       },
     ],
@@ -209,7 +224,10 @@ export const projects = [
     ],
     result: null,
     stack: ["Flutter", "Dart", "Firebase Auth", "Firestore", "Cloud Storage", "Git"],
-    links: [],
+    links: [
+      { label: "Source on GitHub", url: "https://github.com/R9hd/Tawafuq" },
+      { label: "Try the demo", url: "https://github.com/R9hd/Tawafuq/releases/tag/1.0.0" },
+    ],
   },
   {
     name: "Educational Researcher",
@@ -235,7 +253,7 @@ export const projects = [
         url: "https://github.com/R9hd/Educational_Researcher",
       },
       {
-        label: "Android release",
+        label: "Try the demo",
         url: "https://github.com/R9hd/Educational_Researcher/releases/tag/v1.0.0",
       },
     ],

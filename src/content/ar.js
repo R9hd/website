@@ -14,7 +14,7 @@ export const ui = {
   skip: "انتقل إلى المحتوى",
   backToTop: "رغد الشهري، العودة إلى الأعلى",
   sectionsLabel: "أقسام الصفحة",
-  nav: { work: "أعمالي", experience: "الخبرات", recognition: "الإنجازات", contact: "تواصل" },
+  nav: { work: "العمل الأبرز", projects: "المشاريع", experience: "الخبرات", recognition: "الإنجازات", contact: "تواصل" },
   resume: "السيرة الذاتية",
   heroTitle: "أقف بين احتياج العمل وبناء الحل.",
   emailMe: "راسلني",
@@ -24,13 +24,17 @@ export const ui = {
     intro: "من احتياج العمل إلى برمجيات تصمد، بأرقام من تجربتي في وجّاد.",
   },
   work: {
-    title: "أعمال مختارة",
-    intro: "تطبيقات ونموذج أولي لجهاز، أخذتها من فكرة إلى شيء يعمل فعلاً.",
+    title: "العمل الأبرز",
+    intro: "المشروع الذي أفخر به أكثر من غيره حتى الآن.",
     when: "المدة",
     context: "السياق",
     builtWith: "التقنيات",
     logoAlt: (name) => `شعار ${name}`,
     videoLabel: (name) => `فيديو اختبار النموذج الأولي لمشروع ${name}`,
+  },
+  projects: {
+    title: "المشاريع",
+    intro: "تطبيقات أخذتها من المتطلبات إلى نسخة تعمل.",
   },
   experience: { title: "الخبرات" },
   recognition: { title: "الإنجازات" },
@@ -146,8 +150,19 @@ export const projects = [
     tint: "#e2eef0",
     image: null,
     video: { src: "/projects/nabra-test.mp4", poster: "/projects/nabra-poster.jpg" },
+    acronym: {
+      label: "معنى الاسم",
+      items: [
+        { letter: "N", term: "Neurological monitoring", note: "مراقبة المؤشرات العصبية" },
+        { letter: "A", term: "Anticipation", note: "تقدير خطر النوبة مبكراً" },
+        { letter: "B", term: "Biosignals", note: "تحليل الإشارات الحيوية" },
+        { letter: "R", term: "Rapid response", note: "الاستجابة السريعة" },
+        { letter: "A", term: "Alert", note: "إطلاق التنبيه" },
+      ],
+    },
+    featured: true,
     story:
-      "أجهزة رصد النوبات موجودة، لكن لا يوجد جهاز يحمي الرأس لحظة بدء النوبة التشنجية. نبرا طوق لمرضى الصرع المقاوم للأدوية، وهم الفئة الأكثر عرضة للإصابة. عند رصد النوبة تنتفخ وسادة هوائية تحمي الرأس والرقبة ويُنبَّه المرافق. اسمه اختصار لمراحل عمله: مراقبة المؤشرات العصبية، وتقدير خطر النوبة مبكراً، وتحليل الإشارات الحيوية، والاستجابة السريعة، وإطلاق التنبيه. يعرض الفيديو اختبار نموذجنا الأولي على Arduino.",
+      "أجهزة رصد النوبات موجودة، لكن لا يوجد جهاز يحمي الرأس لحظة بدء النوبة التشنجية. نبرا طوق لمرضى الصرع المقاوم للأدوية، وهم الفئة الأكثر عرضة للإصابة. عند رصد النوبة تنتفخ وسادة هوائية تحمي الرأس والرقبة ويُنبَّه المرافق. يعرض الفيديو اختبار نموذجنا الأولي على Arduino.",
     points: [
       "الرصد مبني على حدود وقواعد ثابتة (ارتفاع مفاجئ في النبض مع حركة تشنجية)، وليس على الذكاء الاصطناعي",
       "عند تجاوز الحد يفتح محرك سيرفو الوسادة الهوائية، ويطلق المصباح والجرس التنبيه",
@@ -182,7 +197,7 @@ export const projects = [
     links: [
       { label: "الكود على GitHub", url: "https://github.com/R9hd/Fibrocare" },
       {
-        label: "نسخة أندرويد",
+        label: "جرّب التطبيق",
         url: "https://github.com/R9hd/Fibrocare/releases/tag/v1.0.0",
       },
     ],
@@ -206,7 +221,10 @@ export const projects = [
     ],
     result: null,
     stack: ["Flutter", "Dart", "Firebase Auth", "Firestore", "Cloud Storage", "Git"],
-    links: [],
+    links: [
+      { label: "الكود على GitHub", url: "https://github.com/R9hd/Tawafuq" },
+      { label: "جرّب التطبيق", url: "https://github.com/R9hd/Tawafuq/releases/tag/1.0.0" },
+    ],
   },
   {
     name: "الباحث التربوي",
@@ -231,7 +249,7 @@ export const projects = [
         url: "https://github.com/R9hd/Educational_Researcher",
       },
       {
-        label: "نسخة أندرويد",
+        label: "جرّب التطبيق",
         url: "https://github.com/R9hd/Educational_Researcher/releases/tag/v1.0.0",
       },
     ],

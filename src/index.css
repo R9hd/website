@@ -659,6 +659,56 @@ a {
   font-size: 0.9375rem;
 }
 
+.acronym {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.acronym-label {
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.acronym-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.acronym-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+.acronym-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--marker);
+  font-family: "Schibsted Grotesk Variable", sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  align-self: center;
+}
+
+.acronym-term {
+  font-family: "Schibsted Grotesk Variable", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.acronym-note {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
 /* Experience */
 
 .timeline {

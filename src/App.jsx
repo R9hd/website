@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import ContactForm from "./components/ContactForm";
 
-const navIds = ["work", "experience", "recognition", "contact"];
+const navIds = ["work", "projects", "experience", "recognition", "contact"];
 
 // Turns "[[text]]" into a highlighter mark.
 function Marked({ text }) {
@@ -154,74 +154,118 @@ function Process({ c }) {
   );
 }
 
-function Work({ c }) {
-  const t = c.ui.work;
+function Acronym({ acronym }) {
   return (
-    <Section id="work" title={t.title} intro={t.intro}>
-      <ol className="projects">
-        {c.projects.map((p) => (
-          <li key={p.name} className={`project${p.video ? " project-has-video" : ""}`}>
-            <div className="project-visual" style={{ "--tint": p.tint }}>
-              {p.video ? (
-                <video
-                  className="project-video"
-                  src={p.video.src}
-                  poster={p.video.poster}
-                  aria-label={t.videoLabel(p.name)}
-                  controls
-                  muted
-                  loop
-                  playsInline
-                  preload="none"
-                />
-              ) : p.image ? (
-                <img className="project-logo" src={p.image} alt={t.logoAlt(p.name)} loading="lazy" />
-              ) : (
-                <span className="project-wordmark" aria-hidden="true">
-                  {p.name}
-                </span>
-              )}
-              <dl className="project-facts">
-                <div>
-                  <dt>{t.when}</dt>
-                  <dd>{p.period}</dd>
-                </div>
-                <div>
-                  <dt>{t.context}</dt>
-                  <dd>{p.context}</dd>
-                </div>
-                <div>
-                  <dt>{t.builtWith}</dt>
-                  <dd>{p.stack.join(c.ui.sep)}</dd>
-                </div>
-              </dl>
-            </div>
-            <div className="project-text">
-              <h3 className="project-name">{p.name}</h3>
-              <p className="project-summary">{p.summary}</p>
-              {p.result && (
-                <p className="project-result">
-                  <mark className="marker">{p.result}</mark>
-                </p>
-              )}
-              <p className="prose">{p.story}</p>
-              <ul className="ticks">
-                {p.points.map((pt) => (
-                  <li key={pt}>{pt}</li>
-                ))}
-              </ul>
-              {p.links.length > 0 && (
-                <p className="project-links">
-                  {p.links.map((l) => (
-                    <External key={l.url} className="text-link" href={l.url}>
-                      {l.label}
-                    </External>
-                  ))}
-                </p>
-              )}
-            </div>
+    <div className="acronym">
+      <p className="acronym-label">{acronym.label}</p>
+      <ul className="acronym-list">
+        {acronym.items.map((item, i) => (
+          <li key={i}>
+            <span className="acronym-letter" aria-hidden="true">
+              {item.letter}
+            </span>
+            <span className="acronym-term" lang="en" dir="ltr">
+              {item.term}
+            </span>
+            {item.note && <span className="acronym-note">{item.note}</span>}
           </li>
         ))}
+      </ul>
+    </div>
+  );
+}
+
+function ProjectItem({ p, c }) {
+  const t = c.ui.work;
+  return (
+    <li className={`project${p.video ? " project-has-video" : ""}`}>
+      <div className="project-visual" style={{ "--tint": p.tint }}>
+        {p.video ? (
+          <video
+            className="project-video"
+            src={p.video.src}
+            poster={p.video.poster}
+            aria-label={t.videoLabel(p.name)}
+            controls
+            muted
+            loop
+            playsInline
+            preload="none"
+          />
+        ) : p.image ? (
+          <img className="project-logo" src={p.image} alt={t.logoAlt(p.name)} loading="lazy" />
+        ) : (
+          <span className="project-wordmark" aria-hidden="true">
+            {p.name}
+          </span>
+        )}
+        <dl className="project-facts">
+          <div>
+            <dt>{t.when}</dt>
+            <dd>{p.period}</dd>
+          </div>
+          <div>
+            <dt>{t.context}</dt>
+            <dd>{p.context}</dd>
+          </div>
+          <div>
+            <dt>{t.builtWith}</dt>
+            <dd>{p.stack.join(c.ui.sep)}</dd>
+          </div>
+        </dl>
+      </div>
+      <div className="project-text">
+        <h3 className="project-name">{p.name}</h3>
+        <p className="project-summary">{p.summary}</p>
+        {p.result && (
+          <p className="project-result">
+            <mark className="marker">{p.result}</mark>
+          </p>
+        )}
+        <p className="prose">{p.story}</p>
+        <ul className="ticks">
+          {p.points.map((pt) => (
+            <li key={pt}>{pt}</li>
+          ))}
+        </ul>
+        {p.acronym && <Acronym acronym={p.acronym} />}
+        {p.links.length > 0 && (
+          <p className="project-links">
+            {p.links.map((l) => (
+              <External key={l.url} className="text-link" href={l.url}>
+                {l.label}
+              </External>
+            ))}
+          </p>
+        )}
+      </div>
+    </li>
+  );
+}
+
+function Work({ c }) {
+  return (
+    <Section id="work" title={c.ui.work.title} intro={c.ui.work.intro}>
+      <ol className="projects">
+        {c.projects
+          .filter((p) => p.featured)
+          .map((p) => (
+            <ProjectItem key={p.name} p={p} c={c} />
+          ))}
+      </ol>
+    </Section>
+  );
+}
+
+function Projects({ c }) {
+  return (
+    <Section id="projects" title={c.ui.projects.title} intro={c.ui.projects.intro} tone="white">
+      <ol className="projects">
+        {c.projects
+          .filter((p) => !p.featured)
+          .map((p) => (
+            <ProjectItem key={p.name} p={p} c={c} />
+          ))}
       </ol>
     </Section>
   );
@@ -409,6 +453,7 @@ export default function App({ c }) {
         <Hero c={c} />
         <Process c={c} />
         <Work c={c} />
+        <Projects c={c} />
         <Experience c={c} />
         <Recognition c={c} />
         <Skills c={c} />
