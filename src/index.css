@@ -557,10 +557,11 @@ a {
 }
 
 .project-logo {
-  width: clamp(7rem, 14vw, 9.5rem);
-  height: clamp(7rem, 14vw, 9.5rem);
-  border-radius: 22px;
-  object-fit: cover;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 15rem);
+  max-height: 11rem;
+  border-radius: 16px;
   background: var(--white);
   box-shadow: 0 1px 0 rgba(24, 35, 61, 0.08), 0 12px 28px -18px rgba(24, 35, 61, 0.45);
 }

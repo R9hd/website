@@ -22,7 +22,7 @@ export const intro = [
 
 // Short facts shown beside the introduction.
 export const glance = [
-  { term: "Most recent role", value: "Software Developer intern, WAJJAD" },
+  { term: "Most recent role", value: "Software Developer, WAJJAD (Tamheer programme)" },
   { term: "Degree", value: "BSc Information Systems, King Abdulaziz University, GPA 4.38 / 5" },
   { term: "Competitive programming", value: "61st in Saudi Arabia, IEEEXtreme 17.0" },
   { term: "Works with", value: "SQL, Power BI, Python, Flutter, Firebase" },
@@ -56,7 +56,7 @@ export const experience = [
   {
     role: "Software Developer",
     org: "WAJJAD",
-    type: "Internship",
+    type: "Internship, Tamheer programme",
     period: "Dec 2025 to Jun 2026",
     place: "Jeddah, on-site",
     points: [
@@ -89,7 +89,7 @@ export const projects = [
     context: "Commissioned by a client",
     tint: "#e3f1ee",
     image:
-      "https://res.cloudinary.com/dbwjsbjti/image/upload/v1749072875/fibrocare_logo_resize_ou8h5m.png",
+      "/projects/fibrocare.webp",
     story:
       "A client needed a way for fibromyalgia patients to track symptoms and manage pain day to day. I built the app end to end in Flutter with a Firebase backend.",
     points: [
@@ -115,7 +115,7 @@ export const projects = [
     period: "Nov 2023 to Dec 2024",
     context: "King Abdulaziz University, team of three",
     tint: "#e6e9f5",
-    image: null,
+    image: "/projects/tawafuq.webp",
     story:
       "Existing job platforms leave visually impaired job seekers behind. Tawafuq was designed around voice and contrast from the start, for job seekers, recruiters and administrators.",
     points: [
@@ -137,7 +137,7 @@ export const projects = [
     context: "KAU internship, built with a partner",
     tint: "#e4eef7",
     image:
-      "https://res.cloudinary.com/dbwjsbjti/image/upload/v1748986991/edu_researcher_cyxstm.jpg",
+      "/projects/educational-researcher.webp",
     story:
       "Faculty advisors and master's students needed one place to discuss research ideas and findings and to archive their papers. We took it from requirements to a working prototype.",
     points: [
