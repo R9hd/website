@@ -156,7 +156,10 @@ export const projects = [
     ],
     result: "وصل فريقنا إلى النهائيات الوطنية لميداثون 2026 (منتدى الشباب السعودي للرعاية الصحية) ضمن أفضل 50 فريقاً.",
     stack: ["Arduino", "محرك سيرفو", "مصباح LED وجرس", "مقاومة متغيرة", "Serial Monitor"],
-    links: [],
+    links: [
+      { label: "الكود على GitHub", url: "https://github.com/R9hd/Nabra" },
+      { label: "كود Arduino", url: "https://github.com/R9hd/Nabra/tree/main/arduino" },
+    ],
   },
   {
     name: "FibroCare",

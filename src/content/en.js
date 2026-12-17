@@ -158,7 +158,10 @@ export const projects = [
     ],
     result: "Our team reached the national finals of MEDATHON 2026 (Saudi Youth Healthcare Forum), in the Top 50.",
     stack: ["Arduino", "Servo", "LED and buzzer", "Potentiometer", "Serial Monitor"],
-    links: [],
+    links: [
+      { label: "Source on GitHub", url: "https://github.com/R9hd/Nabra" },
+      { label: "Arduino code", url: "https://github.com/R9hd/Nabra/tree/main/arduino" },
+    ],
   },
   {
     name: "FibroCare",
