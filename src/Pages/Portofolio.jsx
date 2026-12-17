@@ -18,7 +18,6 @@ import { Code, Award, Boxes } from "lucide-react";
 
 
 
-console.log("📂 Portfolio component rendered");
 
 
 

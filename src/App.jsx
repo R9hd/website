@@ -13,7 +13,6 @@ import { AnimatePresence } from 'framer-motion';
 
 const LandingPage = ({ showWelcome, setShowWelcome }) => {
 
-    console.log("🔵 LandingPage mounted");
 
   return (
     <>

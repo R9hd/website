@@ -5,7 +5,6 @@ import AOS from 'aos'
 import 'aos/dist/aos.css'
 
 
-console.log("🏠 Home component rendered");
 
 
 // Memoized Components

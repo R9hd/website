@@ -4,7 +4,6 @@ import AOS from 'aos'
 import 'aos/dist/aos.css'
 
 
-console.log("📘 About component rendered");
 
 
 
