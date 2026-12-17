@@ -115,7 +115,6 @@ const techStacks = [
   { icon: "sql.svg", language: "SQL" },
   { icon: "python.svg", language: "Python" },
   { icon: "firebase.svg", language: "Firebase" },
-  { icon: "vercel.svg", language: "Vercel" },
 ];
 
 export default function Portofolio() {
