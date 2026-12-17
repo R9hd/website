@@ -5,6 +5,8 @@ import {
   ChevronRight, Layers, Layout, Globe, Package, Cpu, Code,
 } from "lucide-react";
 import Swal from 'sweetalert2';
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "../firebase";
 
 const TECH_ICONS = {
   React: Globe,
@@ -98,34 +100,66 @@ const ProjectDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [project, setProject] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const storedProjects = JSON.parse(localStorage.getItem("projects")) || [];
-    const selectedProject = storedProjects.find((p) => String(p.id) === id);
-    
-    if (selectedProject) {
-      const enhancedProject = {
-        ...selectedProject,
-        Features: selectedProject.Features || [],
-        TechStack: selectedProject.TechStack || [],
-        Github: selectedProject.Github || 'https://github.com/R9hd',
-      };
-      setProject(enhancedProject);
-    }
+    let cancelled = false;
+
+    const enhance = (p) => ({
+      ...p,
+      Features: p.Features || [],
+      TechStack: p.TechStack || [],
+      Github: p.Github || 'https://github.com/R9hd',
+    });
+
+    const loadProject = async () => {
+      setIsLoading(true);
+
+      // Use the list the main page cached, if it has this project.
+      let storedProjects = [];
+      try {
+        storedProjects = JSON.parse(localStorage.getItem("projects")) || [];
+      } catch {
+        storedProjects = [];
+      }
+      const cached = storedProjects.find((p) => String(p.id) === id);
+      if (cached) {
+        setProject(enhance(cached));
+        setIsLoading(false);
+        return;
+      }
+
+      // Opened directly (or cache is stale): load it from Firestore.
+      try {
+        const snapshot = await getDoc(doc(db, "projects", id));
+        if (cancelled) return;
+        setProject(snapshot.exists() ? enhance({ id: snapshot.id, ...snapshot.data() }) : null);
+      } catch (error) {
+        console.error("Error fetching project:", error);
+        if (!cancelled) setProject(null);
+      } finally {
+        if (!cancelled) setIsLoading(false);
+      }
+    };
+
+    loadProject();
+    return () => {
+      cancelled = true;
+    };
   }, [id]);
 
-  // if (!project) {
-  //   return (
-  //     <div className="min-h-screen bg-[#030014] flex items-center justify-center">
-  //       <div className="text-center space-y-6 animate-fadeIn">
-  //         <div className="w-16 h-16 md:w-24 md:h-24 mx-auto border-4 border-blue-500/30 border-t-blue-500 rounded-full animate-spin" />
-  //         <h2 className="text-xl md:text-3xl font-bold text-white">Loading Project...</h2>
-  //       </div>
-  //     </div>
-  //   );
-  // }
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-[#030014] flex items-center justify-center">
+        <div className="text-center space-y-6 animate-fadeIn">
+          <div className="w-16 h-16 md:w-24 md:h-24 mx-auto border-4 border-blue-500/30 border-t-blue-500 rounded-full animate-spin" />
+          <h2 className="text-xl md:text-3xl font-bold text-white">Loading Project...</h2>
+        </div>
+      </div>
+    );
+  }
 
   if (!project) {
   return (
