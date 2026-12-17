@@ -1,0 +1,246 @@
+// All site content lives here. Edit this file to update the portfolio.
+
+export const person = {
+  name: "Raghad Alshihry",
+  role: "Business & systems analyst",
+  location: "Jeddah, Saudi Arabia",
+  availability: "Open to business analyst and systems analyst roles in Jeddah.",
+  email: "raghadalshihry@gmail.com",
+  resume:
+    "https://drive.google.com/file/d/1W1IrON_iM0m415KbrIZSimp1kgJDDBN2/view?usp=sharing",
+  links: [
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/raghadalshihry" },
+    { label: "GitHub", url: "https://github.com/R9hd" },
+  ],
+};
+
+// Text inside [[double brackets]] is drawn with the highlighter mark.
+export const intro = [
+  "At WAJJAD I turned business requirements into developer-ready specs across [[five production platforms]], documented how each should work, and tested the result myself: [[150+ defects caught]].",
+  "My base is Information Systems, with analysis grounded in SQL and Power BI, and enough Flutter and Firebase on the build side to keep my specs realistic.",
+];
+
+// Short facts shown beside the introduction.
+export const glance = [
+  { term: "Most recent role", value: "Software Developer intern, WAJJAD" },
+  { term: "Degree", value: "BSc Information Systems, King Abdulaziz University, GPA 4.38 / 5" },
+  { term: "Competitive programming", value: "61st in Saudi Arabia, IEEEXtreme 17.0" },
+  { term: "Works with", value: "SQL, Power BI, Python, Flutter, Firebase" },
+];
+
+export const experience = [
+  {
+    role: "Software Developer",
+    org: "WAJJAD",
+    type: "Internship",
+    period: "Dec 2025 to Jun 2026",
+    place: "Jeddah, on-site",
+    points: [
+      "Shipped features across five production platforms (Flutter mobile, Laravel web) in legal-tech, real estate, e-commerce and trustee services, and translated business requirements into developer-ready specifications.",
+      "Designed and ran 75+ test scenarios per platform and found 150+ defects across 180+ test cases, including 70+ critical issues in security, payments, OTP and authentication.",
+      "Validated third-party integrations (Nafath, Damen, Paylink, Taqnyat, Agora) and coordinated acceptance with vendor and development teams.",
+      "Managed the defect lifecycle with 5+ external developers, reviewed Figma designs against implementations, and supported ISO 27001 and SOC 2 gap analysis (MFA, password policy, admin activity logging).",
+      "Delivered daily KPI status reports to management.",
+    ],
+  },
+  {
+    role: "Software Application Developer",
+    org: "King Abdulaziz University",
+    type: "Internship",
+    period: "Jun 2024 to Aug 2024",
+    place: "Jeddah, on-site",
+    points: [
+      "Built a cross-platform education app (Flutter, Firebase) with a partner over an 8-week, 200-hour internship programme, from requirements to a working prototype and final presentation.",
+      "Designed the Firestore data model, security rules and role-based access for three user types, for an intended user base of 200+ faculty and students.",
+      "Built an admin dashboard with real-time analytics, image uploads, multi-parameter search and an Arabic-first RTL interface, and ran unit and integration testing throughout.",
+    ],
+  },
+];
+
+export const projects = [
+  {
+    name: "FibroCare",
+    summary: "A health app for people living with fibromyalgia.",
+    period: "Mar to Apr 2025",
+    context: "Commissioned by a client",
+    image:
+      "https://res.cloudinary.com/dbwjsbjti/image/upload/v1749072875/fibrocare_logo_resize_ou8h5m.png",
+    story:
+      "A client needed a way for fibromyalgia patients to track symptoms and manage pain day to day. I built the app end to end in Flutter with a Firebase backend.",
+    points: [
+      "Symptom tracking and pain management tools",
+      "Sleep monitoring and schedule",
+      "Physical activity guidance and a support community",
+      "A simple interface for daily health logging",
+    ],
+    result:
+      "The client entered the app in the National Design, IT & AI Project Competition (May 2025) and won first place.",
+    stack: ["Flutter", "Dart", "Firebase"],
+    links: [
+      { label: "Source on GitHub", url: "https://github.com/R9hd/Fibrocare" },
+      {
+        label: "Android release",
+        url: "https://github.com/R9hd/Fibrocare/releases/tag/v1.0.0",
+      },
+    ],
+  },
+  {
+    name: "Tawafuq",
+    summary: "An accessible part-time job platform for visually impaired people.",
+    period: "Nov 2023 to Dec 2024",
+    context: "King Abdulaziz University, team of three",
+    image: null,
+    story:
+      "Existing job platforms leave visually impaired job seekers behind. Tawafuq was designed around voice and contrast from the start, for job seekers, recruiters and administrators.",
+    points: [
+      "Voice command navigation using speech-to-text and text-to-speech",
+      "Database schema for job seekers, recruiters and administrators",
+      "Recruiter verification with document upload and admin approval",
+      "Job posting with search, filtering and application tracking",
+      "High-contrast interface following accessibility guidelines",
+      "Unit, integration and functional testing",
+    ],
+    result: null,
+    stack: ["Flutter", "Dart", "Firebase Auth", "Firestore", "Cloud Storage", "Git"],
+    links: [],
+  },
+  {
+    name: "Educational Researcher",
+    summary: "An academic collaboration app for students and faculty.",
+    period: "Jun to Aug 2024",
+    context: "KAU internship, built with a partner",
+    image:
+      "https://res.cloudinary.com/dbwjsbjti/image/upload/v1748986991/edu_researcher_cyxstm.jpg",
+    story:
+      "Faculty advisors and master's students needed one place to discuss research ideas and findings and to archive their papers. We took it from requirements to a working prototype.",
+    points: [
+      "Role-based access for students, teachers and admins",
+      "Chat rooms for topic discussion",
+      "Research submissions with file sharing, and a searchable archive",
+      "Shared research guides, announcements and an admin dashboard",
+    ],
+    result: null,
+    stack: ["Flutter", "Dart", "Firebase Auth", "Firestore", "Cloud Storage", "Figma"],
+    links: [
+      {
+        label: "Source on GitHub",
+        url: "https://github.com/R9hd/Educational_Researcher",
+      },
+      {
+        label: "Android release",
+        url: "https://github.com/R9hd/Educational_Researcher/releases/tag/v1.0.0",
+      },
+    ],
+  },
+];
+
+export const recognition = [
+  {
+    mark: "1st place",
+    title: "National Design, IT & AI Project Competition",
+    detail: "Won by my client with FibroCare, the app I built for them.",
+    date: "May 2025",
+  },
+  {
+    mark: "Top 50",
+    title: "MEDATHON 2026 finalist",
+    detail: "With team NABRA, in the healthcare problem-solving competition.",
+    date: "2026",
+  },
+  {
+    mark: "61st",
+    title: "IEEEXtreme 17.0, Saudi Arabia",
+    detail:
+      "A 24-hour global coding challenge. Top 25% of 17,000+ participants worldwide, 1,314th in the region.",
+    date: "Oct 2023",
+  },
+];
+
+export const skills = [
+  {
+    group: "Analysis",
+    items: [
+      "Business analysis",
+      "Systems analysis",
+      "Requirements and specifications",
+      "Technical documentation",
+      "Stakeholder management",
+      "ISO 27001 and SOC 2",
+    ],
+  },
+  {
+    group: "Quality",
+    items: [
+      "Test design",
+      "User acceptance testing",
+      "Bug tracking",
+      "Integration testing",
+      "Figma design review",
+    ],
+  },
+  {
+    group: "Data",
+    items: ["SQL", "Microsoft Power BI", "Python", "Data analysis"],
+  },
+  {
+    group: "Build",
+    items: ["Flutter and Dart", "Firebase", "JavaScript and React", "Java"],
+  },
+];
+
+export const education = {
+  school: "King Abdulaziz University",
+  degree: "Bachelor's degree, Information Systems",
+  period: "Aug 2019 to Jan 2025",
+  grade: "GPA 4.38 / 5",
+  note: "Database systems, data mining, information security, networking, e-commerce, systems analysis and software development, applied through real projects and competitive programming.",
+};
+
+export const certifications = [
+  { name: "Use Generative AI for Software Development", issuer: "IBM", date: "Jan 2026" },
+  { name: "Unleashing the Power of AI Agents", issuer: "IBM", date: "Jan 2026" },
+  { name: "Build Your First Chatbot", issuer: "IBM", date: "Jan 2026" },
+  { name: "Explore Text to Speech Using IBM Watson", issuer: "IBM", date: "Jan 2026" },
+  { name: "Summarizing Data Using IBM Granite", issuer: "IBM", date: "Jan 2026" },
+  {
+    name: "Data Analysis Track",
+    issuer: "King Abdulaziz University",
+    date: "Mar 2025",
+    url: "https://res.cloudinary.com/dbwjsbjti/image/upload/v1748899719/%D8%B4%D9%87%D8%A7%D8%AF%D8%A9_%D9%85%D8%B3%D8%A7%D8%B1-1_acafar.png",
+  },
+  {
+    name: "Japanese Language, Level 1",
+    issuer: "Princess Nourah Bint Abdulrahman University",
+    date: "Jan 2025",
+    url: "https://res.cloudinary.com/dbwjsbjti/image/upload/v1748890808/Japanese_Certificate-1_evcxap.png",
+  },
+  { name: "Program Content Development", issuer: "King Abdulaziz University", date: "Jun 2024" },
+  {
+    name: "IEEEXtreme 17.0 participation",
+    issuer: "IEEE",
+    date: "Oct 2023",
+    url: "https://res.cloudinary.com/dbwjsbjti/image/upload/v1748890808/IEEEXTREME-1_x6rwlj.png",
+  },
+  { name: "WISE conference attendance", issuer: "KAUST", date: "Feb 2023" },
+];
+
+export const volunteering = [
+  {
+    role: "Publicity Committee member",
+    org: "IEEE Student Club",
+    period: "Aug 2023 to Aug 2024",
+    note: "Designed and built a responsive one-page website for the club, made digital materials for Engineering Day at King Faisal Conference Hall, and worked on social media and visual identity.",
+  },
+  {
+    role: "Content writer, Cultural & Artistic Committee",
+    org: "King Abdulaziz University",
+    period: "Sep 2023 to Apr 2024",
+    note: "Wrote official X (Twitter) posts and promotional material for cultural events and committee announcements.",
+  },
+  {
+    role: "Graphic designer, Student Affairs campaigns",
+    org: "King Abdulaziz University",
+    period: "Sep 2023 to Feb 2024",
+    note: "Designed digital and print advertisements for university campaigns, student programmes and workshops.",
+  },
+];
