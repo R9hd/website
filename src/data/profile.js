@@ -28,6 +28,30 @@ export const glance = [
   { term: "Works with", value: "SQL, Power BI, Python, Flutter, Firebase" },
 ];
 
+// The four steps shown under "How I work".
+export const process = [
+  {
+    title: "Understand the business",
+    text: "Work from stakeholders' goals and the product team's user stories until the real requirement is clear.",
+    proof: "Requirements for [[five production platforms]] in legal-tech, real estate, e-commerce and trustee services.",
+  },
+  {
+    title: "Write the spec",
+    text: "Turn requirements into developer-ready specifications and check designs against them before code is written.",
+    proof: "Specs and Figma reviews shared with [[5+ external developers]].",
+  },
+  {
+    title: "Build where it helps",
+    text: "Prototype in Flutter and Firebase when a working screen answers a question faster than a document.",
+    proof: "Three apps built end to end, including FibroCare, which won its client [[first place]].",
+  },
+  {
+    title: "Test until it holds",
+    text: "Design test scenarios, log defects, follow them to a fix, and report status to management every day.",
+    proof: "[[150+ defects]] found across 180+ test cases, 70+ of them critical.",
+  },
+];
+
 export const experience = [
   {
     role: "Software Developer",
@@ -63,6 +87,7 @@ export const projects = [
     summary: "A health app for people living with fibromyalgia.",
     period: "Mar to Apr 2025",
     context: "Commissioned by a client",
+    tint: "#e3f1ee",
     image:
       "https://res.cloudinary.com/dbwjsbjti/image/upload/v1749072875/fibrocare_logo_resize_ou8h5m.png",
     story:
@@ -89,6 +114,7 @@ export const projects = [
     summary: "An accessible part-time job platform for visually impaired people.",
     period: "Nov 2023 to Dec 2024",
     context: "King Abdulaziz University, team of three",
+    tint: "#e6e9f5",
     image: null,
     story:
       "Existing job platforms leave visually impaired job seekers behind. Tawafuq was designed around voice and contrast from the start, for job seekers, recruiters and administrators.",
@@ -109,6 +135,7 @@ export const projects = [
     summary: "An academic collaboration app for students and faculty.",
     period: "Jun to Aug 2024",
     context: "KAU internship, built with a partner",
+    tint: "#e4eef7",
     image:
       "https://res.cloudinary.com/dbwjsbjti/image/upload/v1748986991/edu_researcher_cyxstm.jpg",
     story:
@@ -230,6 +257,8 @@ export const volunteering = [
     org: "IEEE Student Club",
     period: "Aug 2023 to Aug 2024",
     note: "Designed and built a responsive one-page website for the club, made digital materials for Engineering Day at King Faisal Conference Hall, and worked on social media and visual identity.",
+    url: "https://ieeewelcoming.carrd.co/",
+    urlLabel: "See the club website",
   },
   {
     role: "Content writer, Cultural & Artistic Committee",

@@ -10,6 +10,7 @@ import {
   certifications,
   volunteering,
   glance,
+  process,
 } from "./data/profile";
 import ContactForm from "./components/ContactForm";
 
@@ -42,13 +43,22 @@ function External({ href, children, className }) {
   );
 }
 
-function Section({ id, title, children }) {
+function Section({ id, title, intro, tone, children }) {
   return (
-    <section id={id} className="section" aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`} className="section-title">
-        {title}
-      </h2>
-      <div className="section-body">{children}</div>
+    <section
+      id={id}
+      className={`band${tone ? ` band-${tone}` : ""}`}
+      aria-labelledby={`${id}-title`}
+    >
+      <div className="wrap section">
+        <div className="section-head">
+          <h2 id={`${id}-title`} className="section-title">
+            {title}
+          </h2>
+          {intro && <p className="section-intro">{intro}</p>}
+        </div>
+        <div className="section-body">{children}</div>
+      </div>
     </section>
   );
 }
@@ -127,51 +137,88 @@ function Hero() {
   );
 }
 
+function Process() {
+  return (
+    <Section
+      id="process"
+      title="How I work"
+      intro="From a business need to software that holds up, with numbers from my time at WAJJAD."
+    >
+      <ol className="process">
+        {process.map((step, i) => (
+          <li key={step.title} className="step">
+            <span className="step-number" aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3 className="item-title">{step.title}</h3>
+            <p className="step-text">{step.text}</p>
+            <p className="step-proof">
+              <Marked text={step.proof} />
+            </p>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
+
 function Work() {
   return (
-    <Section id="work" title="Selected work">
+    <Section
+      id="work"
+      title="Selected work"
+      intro="Three apps I took from requirements to a working release."
+    >
       <ol className="projects">
         {projects.map((p) => (
           <li key={p.name} className="project">
-            <div className="project-head">
-              <div>
-                <h3 className="project-name">{p.name}</h3>
-                <p className="project-summary">{p.summary}</p>
-              </div>
+            <div className="project-visual" style={{ "--tint": p.tint }}>
               {p.image ? (
-                <img className="project-logo" src={p.image} alt="" loading="lazy" />
+                <img className="project-logo" src={p.image} alt={`${p.name} logo`} loading="lazy" />
               ) : (
-                <span className="project-logo project-logo-blank" aria-hidden="true">
-                  {p.name.charAt(0)}
+                <span className="project-wordmark" aria-hidden="true">
+                  {p.name}
                 </span>
               )}
+              <dl className="project-facts">
+                <div>
+                  <dt>When</dt>
+                  <dd>{p.period}</dd>
+                </div>
+                <div>
+                  <dt>Context</dt>
+                  <dd>{p.context}</dd>
+                </div>
+                <div>
+                  <dt>Built with</dt>
+                  <dd>{p.stack.join(", ")}</dd>
+                </div>
+              </dl>
             </div>
-            <p className="meta">
-              {p.period}. {p.context}.
-            </p>
-            {p.result && (
-              <p className="project-result">
-                <mark className="marker">{p.result}</mark>
-              </p>
-            )}
-            <p className="prose">{p.story}</p>
-            <ul className="ticks">
-              {p.points.map((pt) => (
-                <li key={pt}>{pt}</li>
-              ))}
-            </ul>
-            <p className="stack">
-              <span className="stack-label">Built with</span> {p.stack.join(", ")}
-            </p>
-            {p.links.length > 0 && (
-              <p className="project-links">
-                {p.links.map((l) => (
-                  <External key={l.url} className="text-link" href={l.url}>
-                    {l.label}
-                  </External>
+            <div className="project-text">
+              <h3 className="project-name">{p.name}</h3>
+              <p className="project-summary">{p.summary}</p>
+              {p.result && (
+                <p className="project-result">
+                  <mark className="marker">{p.result}</mark>
+                </p>
+              )}
+              <p className="prose">{p.story}</p>
+              <ul className="ticks">
+                {p.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
                 ))}
-              </p>
-            )}
+              </ul>
+              {p.links.length > 0 && (
+                <p className="project-links">
+                  {p.links.map((l) => (
+                    <External key={l.url} className="text-link" href={l.url}>
+                      {l.label}
+                    </External>
+                  ))}
+                </p>
+              )}
+            </div>
           </li>
         ))}
       </ol>
@@ -208,7 +255,7 @@ function Experience() {
 
 function Recognition() {
   return (
-    <Section id="recognition" title="Recognition">
+    <Section id="recognition" title="Recognition" tone="ink">
       <ul className="awards">
         {recognition.map((r) => (
           <li key={r.title} className="award">
@@ -246,7 +293,12 @@ function Skills() {
 
 function Education() {
   return (
-    <Section id="education" title="Education and certificates">
+    <Section
+      id="education"
+      title="Education"
+      intro={`A degree in Information Systems, plus ${certifications.length} certificates.`}
+      tone="white"
+    >
       <div className="degree">
         <h3 className="item-title">{education.school}</h3>
         <p className="prose">
@@ -297,6 +349,13 @@ function Volunteering() {
               {v.org}, {v.period}
             </p>
             <p className="prose">{v.note}</p>
+            {v.url && (
+              <p className="project-links">
+                <External className="text-link" href={v.url}>
+                  {v.urlLabel}
+                </External>
+              </p>
+            )}
           </li>
         ))}
       </ul>
@@ -343,7 +402,7 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
-        <div className="wrap">
+        <Process />
           <Work />
           <Experience />
           <Recognition />
@@ -351,7 +410,6 @@ export default function App() {
           <Education />
           <Volunteering />
           <Contact />
-        </div>
       </main>
       <footer className="site-footer wrap">
         <p>
