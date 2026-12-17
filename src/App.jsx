@@ -1,25 +1,7 @@
 import { Fragment } from "react";
-import {
-  person,
-  intro,
-  experience,
-  projects,
-  recognition,
-  skills,
-  education,
-  certifications,
-  volunteering,
-  glance,
-  process,
-} from "./data/profile";
 import ContactForm from "./components/ContactForm";
 
-const nav = [
-  { id: "work", label: "Work" },
-  { id: "experience", label: "Experience" },
-  { id: "recognition", label: "Recognition" },
-  { id: "contact", label: "Contact" },
-];
+const navIds = ["work", "experience", "recognition", "contact"];
 
 // Turns "[[text]]" into a highlighter mark.
 function Marked({ text }) {
@@ -63,40 +45,54 @@ function Section({ id, title, intro, tone, children }) {
   );
 }
 
-function Header() {
+function Header({ c }) {
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <a href="#top" className="monogram" aria-label="Raghad Alshihry, back to top">
+        <a href="#top" className="monogram" aria-label={c.ui.backToTop}>
           <span aria-hidden="true">RA</span>
         </a>
-        <nav aria-label="Sections">
+        <nav aria-label={c.ui.sectionsLabel}>
           <ul className="nav-list">
-            {nav.map((item) => (
-              <li key={item.id}>
-                <a href={`#${item.id}`}>{item.label}</a>
+            {navIds.map((id) => (
+              <li key={id}>
+                <a href={`#${id}`}>{c.ui.nav[id]}</a>
               </li>
             ))}
           </ul>
         </nav>
-        <External href={person.resume} className="header-resume">
-          Résumé
-        </External>
+        <div className="header-end">
+          <a
+            className="lang-switch"
+            href={c.ui.switchHref}
+            lang={c.ui.otherLang}
+            hrefLang={c.ui.otherLang}
+            title={c.ui.switchLabel}
+          >
+            {c.ui.switchTo}
+          </a>
+          <External href={c.person.resume} className="header-resume">
+            {c.ui.resume}
+          </External>
+        </div>
       </div>
     </header>
   );
 }
 
-function Hero() {
+function Hero({ c }) {
+  const { person, intro, glance, ui } = c;
   return (
     <section id="top" className="hero wrap">
       <p className="hero-name">
         {person.name}
         <span className="hero-role">
-          {person.role}, {person.location.split(",")[0]}
+          {person.role}
+          {ui.sep}
+          {person.location.split(/[,،]/)[0]}
         </span>
       </p>
-      <h1 className="hero-title">I sit between the business and the build.</h1>
+      <h1 className="hero-title">{ui.heroTitle}</h1>
       <div className="hero-grid">
         <div>
       <div className="hero-copy">
@@ -108,10 +104,10 @@ function Hero() {
       </div>
       <div className="hero-actions">
         <a className="button button-primary" href={`mailto:${person.email}`}>
-          Email me
+          {ui.emailMe}
         </a>
         <External className="button" href={person.resume}>
-          View résumé
+          {ui.viewResume}
         </External>
         {person.links.map((l) => (
           <External key={l.label} className="text-link" href={l.url}>
@@ -137,15 +133,11 @@ function Hero() {
   );
 }
 
-function Process() {
+function Process({ c }) {
   return (
-    <Section
-      id="process"
-      title="How I work"
-      intro="From a business need to software that holds up, with numbers from my time at WAJJAD."
-    >
+    <Section id="process" title={c.ui.process.title} intro={c.ui.process.intro}>
       <ol className="process">
-        {process.map((step, i) => (
+        {c.process.map((step, i) => (
           <li key={step.title} className="step">
             <span className="step-number" aria-hidden="true">
               {i + 1}
@@ -162,19 +154,28 @@ function Process() {
   );
 }
 
-function Work() {
+function Work({ c }) {
+  const t = c.ui.work;
   return (
-    <Section
-      id="work"
-      title="Selected work"
-      intro="Three apps I took from requirements to a working release."
-    >
+    <Section id="work" title={t.title} intro={t.intro}>
       <ol className="projects">
-        {projects.map((p) => (
-          <li key={p.name} className="project">
+        {c.projects.map((p) => (
+          <li key={p.name} className={`project${p.video ? " project-has-video" : ""}`}>
             <div className="project-visual" style={{ "--tint": p.tint }}>
-              {p.image ? (
-                <img className="project-logo" src={p.image} alt={`${p.name} logo`} loading="lazy" />
+              {p.video ? (
+                <video
+                  className="project-video"
+                  src={p.video.src}
+                  poster={p.video.poster}
+                  aria-label={t.videoLabel(p.name)}
+                  controls
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                />
+              ) : p.image ? (
+                <img className="project-logo" src={p.image} alt={t.logoAlt(p.name)} loading="lazy" />
               ) : (
                 <span className="project-wordmark" aria-hidden="true">
                   {p.name}
@@ -182,16 +183,16 @@ function Work() {
               )}
               <dl className="project-facts">
                 <div>
-                  <dt>When</dt>
+                  <dt>{t.when}</dt>
                   <dd>{p.period}</dd>
                 </div>
                 <div>
-                  <dt>Context</dt>
+                  <dt>{t.context}</dt>
                   <dd>{p.context}</dd>
                 </div>
                 <div>
-                  <dt>Built with</dt>
-                  <dd>{p.stack.join(", ")}</dd>
+                  <dt>{t.builtWith}</dt>
+                  <dd>{p.stack.join(c.ui.sep)}</dd>
                 </div>
               </dl>
             </div>
@@ -226,16 +227,18 @@ function Work() {
   );
 }
 
-function Experience() {
+function Experience({ c }) {
   return (
-    <Section id="experience" title="Experience">
+    <Section id="experience" title={c.ui.experience.title}>
       <ol className="timeline">
-        {experience.map((job) => (
+        {c.experience.map((job) => (
           <li key={job.org} className="job">
             <p className="job-period">{job.period}</p>
             <div>
               <h3 className="item-title">
-                {job.role}, {job.org}
+                {job.role}
+                {c.ui.sep}
+                {job.org}
               </h3>
               <p className="meta">
                 {job.type}. {job.place}.
@@ -253,11 +256,11 @@ function Experience() {
   );
 }
 
-function Recognition() {
+function Recognition({ c }) {
   return (
-    <Section id="recognition" title="Recognition" tone="ink">
+    <Section id="recognition" title={c.ui.recognition.title} tone="ink">
       <ul className="awards">
-        {recognition.map((r) => (
+        {c.recognition.map((r) => (
           <li key={r.title} className="award">
             <p className="award-mark">{r.mark}</p>
             <div>
@@ -272,11 +275,11 @@ function Recognition() {
   );
 }
 
-function Skills() {
+function Skills({ c }) {
   return (
-    <Section id="skills" title="Skills">
+    <Section id="skills" title={c.ui.skills.title}>
       <div className="skills">
-        {skills.map((s) => (
+        {c.skills.map((s) => (
           <div key={s.group}>
             <h3 className="item-title">{s.group}</h3>
             <ul className="plain">
@@ -291,12 +294,14 @@ function Skills() {
   );
 }
 
-function Education() {
+function Education({ c }) {
+  const { education, certifications } = c;
+  const t = c.ui.education;
   return (
     <Section
       id="education"
-      title="Education"
-      intro={`A degree in Information Systems, plus ${certifications.length} certificates.`}
+      title={t.title}
+      intro={t.intro(certifications.length)}
       tone="white"
     >
       <div className="degree">
@@ -308,12 +313,12 @@ function Education() {
         <p className="prose muted">{education.note}</p>
       </div>
       <table className="certs">
-        <caption className="sr-only">Certificates</caption>
+        <caption className="sr-only">{t.certificates}</caption>
         <thead>
           <tr>
-            <th scope="col">Certificate</th>
-            <th scope="col">Issued by</th>
-            <th scope="col">Date</th>
+            <th scope="col">{t.certificate}</th>
+            <th scope="col">{t.issuer}</th>
+            <th scope="col">{t.date}</th>
           </tr>
         </thead>
         <tbody>
@@ -338,15 +343,17 @@ function Education() {
   );
 }
 
-function Volunteering() {
+function Volunteering({ c }) {
   return (
-    <Section id="volunteering" title="Volunteering">
+    <Section id="volunteering" title={c.ui.volunteering.title}>
       <ul className="volunteer">
-        {volunteering.map((v) => (
+        {c.volunteering.map((v) => (
           <li key={v.role}>
             <h3 className="item-title">{v.role}</h3>
             <p className="meta">
-              {v.org}, {v.period}
+              {v.org}
+              {c.ui.sep}
+              {v.period}
             </p>
             <p className="prose">{v.note}</p>
             {v.url && (
@@ -363,15 +370,13 @@ function Volunteering() {
   );
 }
 
-function Contact() {
+function Contact({ c }) {
+  const { person, ui } = c;
   return (
-    <Section id="contact" title="Contact">
+    <Section id="contact" title={ui.contact.title}>
       <div className="contact">
         <div>
-          <p className="contact-lead">
-            Hiring for a business or systems analyst role, or need someone to turn a
-            messy brief into a clear spec? Write to me.
-          </p>
+          <p className="contact-lead">{ui.contact.lead}</p>
           <a className="contact-email" href={`mailto:${person.email}`}>
             {person.email}
           </a>
@@ -382,38 +387,38 @@ function Contact() {
               </External>
             ))}
             <External className="text-link" href={person.resume}>
-              Résumé
+              {ui.resume}
             </External>
           </p>
         </div>
-        <ContactForm email={person.email} />
+        <ContactForm email={person.email} t={ui.contact} />
       </div>
     </Section>
   );
 }
 
-export default function App() {
+export default function App({ c }) {
   const year = new Date().getFullYear();
   return (
     <>
       <a className="skip-link" href="#main">
-        Skip to content
+        {c.ui.skip}
       </a>
-      <Header />
+      <Header c={c} />
       <main id="main">
-        <Hero />
-        <Process />
-          <Work />
-          <Experience />
-          <Recognition />
-          <Skills />
-          <Education />
-          <Volunteering />
-          <Contact />
+        <Hero c={c} />
+        <Process c={c} />
+        <Work c={c} />
+        <Experience c={c} />
+        <Recognition c={c} />
+        <Skills c={c} />
+        <Education c={c} />
+        <Volunteering c={c} />
+        <Contact c={c} />
       </main>
       <footer className="site-footer wrap">
         <p>
-          © {year} {person.name}
+          © {year} {c.person.name}
         </p>
       </footer>
     </>

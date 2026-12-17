@@ -1,4 +1,62 @@
-// All site content lives here. Edit this file to update the portfolio.
+// English content. The Arabic version lives in ar.js with the same shape:
+// when you change something here, change it there too.
+
+export const ui = {
+  sep: ", ",
+  otherLang: "ar",
+  langName: "English",
+  switchTo: "العربية",
+  switchLabel: "اقرأ الموقع بالعربية",
+  switchHref: "/ar/",
+  title: "Raghad Alshihry, Business & Systems Analyst",
+  description:
+    "Raghad Alshihry is an Information Systems graduate in Jeddah who turns business requirements into clear specs and tested software.",
+  skip: "Skip to content",
+  backToTop: "Raghad Alshihry, back to top",
+  sectionsLabel: "Sections",
+  nav: { work: "Work", experience: "Experience", recognition: "Recognition", contact: "Contact" },
+  resume: "Résumé",
+  heroTitle: "I sit between the business and the build.",
+  emailMe: "Email me",
+  viewResume: "View résumé",
+  process: {
+    title: "How I work",
+    intro: "From a business need to software that holds up, with numbers from my time at WAJJAD.",
+  },
+  work: {
+    title: "Selected work",
+    intro: "Apps and a hardware prototype I took from an idea to something that works.",
+    when: "When",
+    context: "Context",
+    builtWith: "Built with",
+    logoAlt: (name) => `${name} logo`,
+    videoLabel: (name) => `${name} prototype test video`,
+  },
+  experience: { title: "Experience" },
+  recognition: { title: "Recognition" },
+  skills: { title: "Skills" },
+  education: {
+    title: "Education",
+    intro: (n) => `A degree in Information Systems, plus ${n} certificates.`,
+    certificates: "Certificates",
+    certificate: "Certificate",
+    issuer: "Issued by",
+    date: "Date",
+  },
+  volunteering: { title: "Volunteering" },
+  contact: {
+    title: "Contact",
+    lead: "Hiring for a business or systems analyst role, or need someone to turn a messy brief into a clear spec? Write to me.",
+    name: "Your name",
+    email: "Your email",
+    message: "Message",
+    send: "Send message",
+    sending: "Sending…",
+    sent: "Message sent. I'll reply by email.",
+    error: (email) => `The message didn't send. Try again, or email ${email} directly.`,
+    subject: "New message from your portfolio",
+  },
+};
 
 export const person = {
   name: "Raghad Alshihry",
@@ -82,6 +140,26 @@ export const experience = [
 ];
 
 export const projects = [
+  {
+    name: "NABRA",
+    summary: "A collar that protects people at the onset of a seizure.",
+    period: "2026",
+    context: "MEDATHON 2026, team NABRA",
+    tint: "#e2eef0",
+    image: null,
+    video: { src: "/projects/nabra-test.mp4", poster: "/projects/nabra-poster.jpg" },
+    story:
+      "NABRA is a seizure-onset protection collar our team designed for MEDATHON 2026, the healthcare problem-solving competition. It watches the wearer's heart rate and, when it crosses a threshold, deploys an airbag and alerts a caregiver. The video shows our working Arduino prototype under test.",
+    points: [
+      "A potentiometer stands in for the heart-rate signal during testing",
+      "Past the threshold, a servo deploys the airbag while an LED and buzzer raise the alarm",
+      "The serial monitor shows the live signal and the deploy latency",
+      "When the signal returns to normal, the alarm clears and the collar goes back to listening",
+    ],
+    result: "Our team reached the Top 50 finalists at MEDATHON 2026.",
+    stack: ["Arduino", "Servo", "LED and buzzer", "Potentiometer", "Serial Monitor"],
+    links: [],
+  },
   {
     name: "FibroCare",
     summary: "A health app for people living with fibromyalgia.",
@@ -171,7 +249,7 @@ export const recognition = [
   {
     mark: "Top 50",
     title: "MEDATHON 2026 finalist",
-    detail: "With team NABRA, in the healthcare problem-solving competition.",
+    detail: "With team NABRA and our seizure-onset protection collar, in the healthcare problem-solving competition.",
     date: "2026",
   },
   {

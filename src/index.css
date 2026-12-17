@@ -1,5 +1,10 @@
 @import "@fontsource-variable/schibsted-grotesk";
 @import "@fontsource-variable/source-serif-4";
+@import "@fontsource-variable/noto-naskh-arabic";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
 
 :root {
   --paper: #f4f5f7;
@@ -81,7 +86,7 @@ a {
 
 .skip-link {
   position: absolute;
-  left: 1rem;
+  inset-inline-start: 1rem;
   top: -3rem;
   z-index: 20;
   padding: 0.5rem 0.75rem;
@@ -149,8 +154,30 @@ a {
   color: var(--ink);
 }
 
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-inline-start: auto;
+}
+
+.lang-switch {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lang-switch:hover {
+  color: var(--ink);
+}
+
+.lang-switch:lang(ar) {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-size: 1rem;
+}
+
 .header-resume {
-  margin-left: auto;
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--ink);
@@ -246,10 +273,6 @@ a {
   gap: 0.75rem 1.5rem;
   margin-top: 2.5rem;
   font-family: var(--sans);
-}
-
-.hero-actions .button + .button {
-  margin-left: -0.75rem;
 }
 
 .hero-status {
@@ -448,13 +471,13 @@ a {
 
 .ticks li {
   position: relative;
-  padding-left: 1.25rem;
+  padding-inline-start: 1.25rem;
 }
 
 .ticks li::before {
   content: "";
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0.8em;
   width: 0.5rem;
   height: 1.5px;
@@ -564,6 +587,16 @@ a {
   border-radius: 16px;
   background: var(--white);
   box-shadow: 0 1px 0 rgba(24, 35, 61, 0.08), 0 12px 28px -18px rgba(24, 35, 61, 0.45);
+}
+
+.project-video {
+  display: block;
+  width: min(100%, 19rem);
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  background: var(--ink);
+  object-fit: cover;
+  box-shadow: 0 1px 0 rgba(24, 35, 61, 0.08), 0 16px 36px -20px rgba(24, 35, 61, 0.55);
 }
 
 .project-wordmark {
@@ -751,17 +784,19 @@ a {
 }
 
 .certs th {
-  text-align: left;
+  text-align: start;
   font-family: var(--sans);
   font-weight: 500;
   font-size: 0.875rem;
   color: var(--muted);
-  padding: 0 1rem 0.5rem 0;
+  padding: 0 0 0.5rem;
+  padding-inline-end: 1rem;
   border-bottom: 1px solid var(--ink);
 }
 
 .certs td {
-  padding: 0.75rem 1rem 0.75rem 0;
+  padding: 0.75rem 0;
+  padding-inline-end: 1rem;
   border-bottom: 1px solid var(--rule);
   vertical-align: top;
 }
@@ -909,6 +944,49 @@ a {
 @media (max-width: 40rem) {
   .nav-list {
     display: none;
+  }
+}
+
+/* Arabic */
+
+[dir="rtl"] {
+  --sans: "Schibsted Grotesk Variable", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --serif: "Source Serif 4 Variable", "Noto Naskh Arabic Variable", "Noto Naskh Arabic", serif;
+}
+
+[dir="rtl"] body {
+  line-height: 1.85;
+}
+
+[dir="rtl"] * {
+  letter-spacing: normal !important;
+}
+
+[dir="rtl"] .hero-title {
+  line-height: 1.25;
+  max-width: 14ch;
+  font-size: clamp(2.5rem, 6.4vw, 5rem);
+}
+
+[dir="rtl"] .project-name,
+[dir="rtl"] .award-mark {
+  line-height: 1.3;
+}
+
+[dir="rtl"] .marker {
+  background-position: 100% 75%;
+}
+
+[dir="rtl"] .hero .marker {
+  animation-name: sweep-rtl;
+}
+
+@keyframes sweep-rtl {
+  from {
+    background-size: 0% 0.78em;
+  }
+  to {
+    background-size: 100% 0.78em;
   }
 }
 
