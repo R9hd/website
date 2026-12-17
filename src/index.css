@@ -1055,3 +1055,7 @@ a {
     animation: none;
   }
 }
+
+[dir="rtl"] .acronym-term {
+  text-align: right;
+}
