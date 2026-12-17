@@ -143,13 +143,13 @@ export const projects = [
   {
     name: "NABRA",
     summary: "A collar that protects people at the onset of a seizure.",
-    period: "2026",
-    context: "MEDATHON 2026, team NABRA",
+    period: "Oct to Nov 2026",
+    context: "MEDATHON 2026. I was the team's tech and engineering member",
     tint: "#e2eef0",
     image: null,
     video: { src: "/projects/nabra-test.mp4", poster: "/projects/nabra-poster.jpg" },
     story:
-      "NABRA is a seizure-onset protection collar our team designed for MEDATHON 2026, the healthcare problem-solving competition. It watches the wearer's heart rate and, when it crosses a threshold, deploys an airbag and alerts a caregiver. The video shows our working Arduino prototype under test.",
+      "NABRA is a seizure-onset protection collar our team designed for MEDATHON 2026, the healthcare problem-solving competition. It watches the wearer's heart rate and, when it crosses a threshold, deploys an airbag and alerts a caregiver. The name stands for Neurological monitoring, Anticipation, Biosignals, Rapid response and Alert. The video shows our working Arduino prototype under test.",
     points: [
       "A potentiometer stands in for the heart-rate signal during testing",
       "Past the threshold, a servo deploys the airbag while an LED and buzzer raise the alarm",
@@ -250,7 +250,7 @@ export const recognition = [
     mark: "Top 50",
     title: "MEDATHON 2026 finalist",
     detail: "With team NABRA and our seizure-onset protection collar, in the healthcare problem-solving competition.",
-    date: "2026",
+    date: "Nov 2026",
   },
   {
     mark: "61st",
