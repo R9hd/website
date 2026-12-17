@@ -142,21 +142,21 @@ export const experience = [
 export const projects = [
   {
     name: "NABRA",
-    summary: "A collar that protects people at the onset of a seizure.",
+    summary: "A wearable collar that protects the head and neck at the onset of a convulsive seizure.",
     period: "Oct to Nov 2026",
-    context: "MEDATHON 2026. I was the team's tech and engineering member",
+    context: "MEDATHON 2026, team of four. I was the technical lead, building the app and the hardware",
     tint: "#e2eef0",
     image: null,
     video: { src: "/projects/nabra-test.mp4", poster: "/projects/nabra-poster.jpg" },
     story:
-      "NABRA is a seizure-onset protection collar our team designed for MEDATHON 2026, the healthcare problem-solving competition. It watches the wearer's heart rate and, when it crosses a threshold, deploys an airbag and alerts a caregiver. The name stands for Neurological monitoring, Anticipation, Biosignals, Rapid response and Alert. The video shows our working Arduino prototype under test.",
+      "Devices that detect seizures already exist, but none protects the head at the moment a convulsive seizure starts. NABRA is a collar for people with drug-resistant epilepsy, the group most at risk of injury. When it detects a seizure it deploys a head and neck airbag and alerts a caregiver. The name stands for Neurological monitoring, Anticipation, Biosignals, Rapid response and Alert. The video shows our Arduino prototype under test.",
     points: [
-      "A potentiometer stands in for the heart-rate signal during testing",
+      "Detection uses rule-based thresholds (a heart-rate surge plus convulsive motion), not AI",
       "Past the threshold, a servo deploys the airbag while an LED and buzzer raise the alarm",
-      "The serial monitor shows the live signal and the deploy latency",
-      "When the signal returns to normal, the alarm clears and the collar goes back to listening",
+      "The caregiver alert carries the wearer's location and a seizure timer",
+      "In the test, a potentiometer stands in for heart rate and the serial monitor shows the live signal and deploy latency",
     ],
-    result: "Our team reached the Top 50 finalists at MEDATHON 2026.",
+    result: "Our team reached the national finals of MEDATHON 2026 (Saudi Youth Healthcare Forum), in the Top 50.",
     stack: ["Arduino", "Servo", "LED and buzzer", "Potentiometer", "Serial Monitor"],
     links: [],
   },
@@ -249,7 +249,7 @@ export const recognition = [
   {
     mark: "Top 50",
     title: "MEDATHON 2026 finalist",
-    detail: "With team NABRA and our seizure-onset protection collar, in the healthcare problem-solving competition.",
+    detail: "With team NABRA and our seizure protection collar, at the Saudi Youth Healthcare Forum.",
     date: "Nov 2026",
   },
   {
